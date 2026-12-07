@@ -10,7 +10,6 @@ public class ConexionBD {
     private static final String CLAVE = "";
 
     private ConexionBD(){
-
     }
 
     public static Connection getConnection() throws SQLException{

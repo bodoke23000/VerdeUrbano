@@ -24,6 +24,7 @@ public abstract class OrdenJardineria {
         if (id<0) {
             throw new  IllegalArgumentException("El id no puede ser negativo");
         }
+        this.id = id;
     }
 
     public String getCodigo() {
@@ -70,6 +71,7 @@ public abstract class OrdenJardineria {
         if (estado == null || estado.isBlank()) {
             throw new IllegalArgumentException("El estado no puede ser nulo");
         }
+        this.estado = estado.trim();
     }
 
     public Solicitante getSolicitante() {
@@ -80,6 +82,7 @@ public abstract class OrdenJardineria {
         if (solicitante == null) {
             throw new IllegalArgumentException("La solicitud debe pertenecer a alguien");
         }
+        this.solicitante = solicitante;
     }
 
     public abstract String getTipo();
