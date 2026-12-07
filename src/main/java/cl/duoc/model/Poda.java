@@ -38,13 +38,17 @@ public class Poda extends OrdenJardineria implements Resumible{
         } else if (ALT_ALTA.equalsIgnoreCase(altura)) {
             this.altura = ALT_ALTA;
         } else {
-            throw new IllegalArgumentException("La alturas debe ser alta o baja");
+            throw new IllegalArgumentException("La altura debe ser alta o baja");
         }
     }
 
     @Override
     public double calcularValor() {
-        return 0;
+    if (ALT_ALTA.equals(this.altura)) {
+            return getCantidadVisitas() * getPlantas() * TARIFA_ALTA;
+        }else{
+            return getCantidadVisitas() * getPlantas() * TARIFA_BAJA;
+        }
     }
 
     @Override
