@@ -14,6 +14,7 @@ public abstract class OrdenJardineria {
         setDescripcion(descripcion);
         setCantidadVisitas(cantidadVisitas);
         setSolicitante(solicitante);
+        setEstado(estado);
     }
 
     public int getId() {
@@ -21,8 +22,12 @@ public abstract class OrdenJardineria {
     }
 
     public void setId(int id) {
-        if (id<0) {
-            throw new  IllegalArgumentException("El id no puede ser negativo");
+        if (id < 0) {
+            throw new IllegalArgumentException("El id no puede ser negativo");
+        }
+        if (this.id != 0 && this.id != id) {
+            throw new IllegalArgumentException(
+                    "El id no se puede modificar una vez asignado");
         }
         this.id = id;
     }
@@ -35,8 +40,8 @@ public abstract class OrdenJardineria {
         if (id != 0){
             throw new  IllegalArgumentException("El código no se puede modificar");
         }
-        if (codigo == null) {
-            throw new IllegalArgumentException("El código no puede estar vacio");
+        if (codigo == null || !codigo.trim().matches("JAR-[0-9]{4}")) {
+            throw new IllegalArgumentException("El código debe tener el formato JAR-0001");
         }
         this.codigo = codigo.trim();
     }
@@ -69,9 +74,28 @@ public abstract class OrdenJardineria {
 
     public void setEstado(String estado) {
         if (estado == null || estado.isBlank()) {
-            throw new IllegalArgumentException("El estado no puede ser nulo");
+            throw new IllegalArgumentException(
+                    "El estado no puede estar vacío");
         }
-        this.estado = estado.trim();
+        String nuevoEstado = estado.trim();
+        if (!"Pendiente".equals(nuevoEstado)
+                && !"En proceso".equals(nuevoEstado)
+                && !"Finalizada".equals(nuevoEstado)) {
+            throw new IllegalArgumentException(
+                    "El estado debe ser Pendiente, En proceso o Finalizada");
+        }
+        if (this.estado != null && !this.estado.equals(nuevoEstado)) {
+            boolean avancePermitido =
+                    ("Pendiente".equals(this.estado)
+                            && "En proceso".equals(nuevoEstado))
+                            || ("En proceso".equals(this.estado)
+                            && "Finalizada".equals(nuevoEstado));
+            if (!avancePermitido) {
+                throw new IllegalArgumentException(
+                        "Solo se permite avanzar al siguiente estado");
+            }
+        }
+        this.estado = nuevoEstado;
     }
 
     public Solicitante getSolicitante() {
