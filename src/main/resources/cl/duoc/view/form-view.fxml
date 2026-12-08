@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.CheckBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
@@ -51,26 +52,40 @@
         <ComboBox fx:id="cbSolicitante" prefWidth="200"
                   GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
-        <Label text="Estado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="cbEstado" prefWidth="200"
+        <CheckBox fx:id="chkNuevoSolicitante" text="Registrar nuevo solicitante"
                   GridPane.rowIndex="5" GridPane.columnIndex="1"/>
 
-        <Label fx:id="lblPlantas" text="Plantas:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
-        <TextField fx:id="txtPlantas" promptText="1-500"
+        <Label fx:id="lblCodSolicitante" text="Código solicitante:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodSolicitante" promptText="ENT-0005"
                    GridPane.rowIndex="6" GridPane.columnIndex="1"/>
 
-        <Label fx:id="lblAltura" text="Altura:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="cbAltura" prefWidth="200"
-                  GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+        <Label fx:id="lblNomSolicitante" text="Nombre:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNomSolicitante" promptText="Nombre ficticio"
+                   GridPane.rowIndex="7" GridPane.columnIndex="1"/>
 
-        <Label fx:id="lblSistema" text="Sistema:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="cbSistema" prefWidth="200"
-                  GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+        <Label fx:id="lblCorSolicitante" text="Correo:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCorSolicitante" promptText="nombre@correo.com"
+                   GridPane.rowIndex="8" GridPane.columnIndex="1"/>
 
-        <Label fx:id="lblSector" text="Sector:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="cbSector" prefWidth="200"
+        <Label text="Estado:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbEstado" prefWidth="200"
                   GridPane.rowIndex="9" GridPane.columnIndex="1"/>
 
+        <Label fx:id="lblPlantas" text="Plantas:" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPlantas" promptText="1-500"
+                   GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblAltura" text="Altura:" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbAltura" prefWidth="200"
+                  GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblSistema" text="Sistema:" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbSistema" prefWidth="200"
+                  GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblSector" text="Sector:" GridPane.rowIndex="13" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbSector" prefWidth="200"
+                  GridPane.rowIndex="13" GridPane.columnIndex="1"/>
     </GridPane>
 
     <HBox spacing="10">

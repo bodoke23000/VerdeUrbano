@@ -10,6 +10,7 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import javafx.scene.Node;
 
 import java.util.List;
 
@@ -40,6 +41,14 @@ public class FormController {
     @FXML private Button btnCancelar;
     @FXML private Label lblMensaje;
 
+    @FXML private CheckBox chkNuevoSolicitante;
+    @FXML private Label lblCodSolicitante;
+    @FXML private TextField txtCodSolicitante;
+    @FXML private Label lblNomSolicitante;
+    @FXML private TextField txtNomSolicitante;
+    @FXML private Label lblCorSolicitante;
+    @FXML private TextField txtCorSolicitante;
+
     public void setRepository(Repository repository) {
         this.repository = repository;
         cargarSolicitantes();
@@ -56,6 +65,21 @@ public class FormController {
         }
     }
 
+    private void mostrarNuevoSolicitante(boolean nuevo) {
+        cbSolicitante.setDisable(nuevo);
+        mostrar(lblCodSolicitante, nuevo);
+        mostrar(txtCodSolicitante, nuevo);
+        mostrar(lblNomSolicitante, nuevo);
+        mostrar(txtNomSolicitante, nuevo);
+        mostrar(lblCorSolicitante, nuevo);
+        mostrar(txtCorSolicitante, nuevo);
+    }
+
+    private void mostrar(Node nodo, boolean visible) {
+        nodo.setVisible(visible);
+        nodo.setManaged(visible);
+    }
+
     @FXML
     private void initialize() {
         cbTipo.setItems(FXCollections.observableArrayList(Poda.TIPO, "Riego"));
@@ -66,6 +90,10 @@ public class FormController {
 
         cbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo(actual));
         ocultarCamposSubtipo();
+        cbEstado.setValue("Pendiente");
+        cbEstado.setDisable(true);
+        chkNuevoSolicitante.selectedProperty().addListener((obs, anterior, actual) -> mostrarNuevoSolicitante(actual));
+        mostrarNuevoSolicitante(false);
     }
 
     @FXML
@@ -89,7 +117,11 @@ public class FormController {
     private void registrarNueva() throws PersistenciaException {
         validarCamposComunes();
         OrdenJardineria orden = crearDesdeFormulario();
-        repository.registrarOrden(orden);
+        if (chkNuevoSolicitante.isSelected()) {
+            repository.registrarOrdenConNuevoSolicitante(orden);
+        } else {
+            repository.registrarOrden(orden);
+        }
         if (onGuardado != null) onGuardado.run();
         cerrarVentana();
     }
@@ -121,6 +153,8 @@ public class FormController {
     }
 
     private void precargarFormulario(OrdenJardineria orden) {
+        mostrar(chkNuevoSolicitante, false);
+        cbEstado.setDisable(false);
         txtCodigo.setText(orden.getCodigo());
         txtCodigo.setDisable(true);
         txtDescripcion.setText(orden.getDescripcion());
@@ -154,11 +188,19 @@ public class FormController {
         String codigo = txtCodigo.getText().trim();
         String descripcion = txtDescripcion.getText().trim();
         int visitas = leerEntero(txtCantidadVisitas.getText(), "La cantidad de visitas debe ser un número entero.");
-        Solicitante solicitante = cbSolicitante.getValue();
         String tipo = cbTipo.getValue();
+        Solicitante solicitante;
 
-        if (solicitante == null) {
-            throw new IllegalArgumentException("Selecciona un solicitante.");
+        if (chkNuevoSolicitante.isSelected()) {
+            solicitante = new Solicitante(
+                    txtCodSolicitante.getText(),
+                    txtNomSolicitante.getText(),
+                    txtCorSolicitante.getText());
+        } else {
+            solicitante = cbSolicitante.getValue();
+            if (solicitante == null) {
+                throw new IllegalArgumentException("Selecciona un solicitante o registra uno nuevo.");
+            }
         }
 
         if (Poda.TIPO.equals(tipo)) {
