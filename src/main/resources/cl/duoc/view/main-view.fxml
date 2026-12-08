@@ -14,6 +14,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.controller.MainController"
       fx:id="vistaPrincipal"
       prefWidth="1040"
       prefHeight="620"
@@ -118,22 +119,26 @@
 
         <Button fx:id="btnRegistrar"
                 text="Registrar solicitud"
+                onAction="#onRegistrar"
                 prefWidth="165"
                 styleClass="boton-principal"/>
 
         <Button fx:id="btnEditar"
                 text="Editar"
+                onAction="#onEditar"
                 prefWidth="100"
                 disable="true"/>
 
         <Button fx:id="btnEliminar"
                 text="Eliminar"
+                onAction="#onEliminar"
                 prefWidth="100"
                 disable="true"
                 styleClass="boton-eliminar"/>
 
         <Button fx:id="btnAvanzarEstado"
                 text="Avanzar estado"
+                onAction="#onAvanzarEstado"
                 prefWidth="150"
                 disable="true"/>
 
