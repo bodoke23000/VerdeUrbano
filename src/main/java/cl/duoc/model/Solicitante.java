@@ -29,10 +29,10 @@ public class Solicitante {
     }
 
     public void setCodigo(String codigo) {
-        if (codigo == null || codigo.isEmpty()) {
-            throw new IllegalArgumentException("El codigo no puede ser nulo");
+        if (codigo == null || !codigo.trim().matches("ENT-[0-9]{4}")) {
+            throw new IllegalArgumentException("El código debe tener el formato ENT-0001");
         }
-        this.codigo = codigo;
+        this.codigo = codigo.trim();
     }
 
     public String getNombre() {
@@ -40,10 +40,10 @@ public class Solicitante {
     }
 
     public void setNombre(String nombre) {
-        if (nombre == null || nombre.isEmpty()) {
-            throw new IllegalArgumentException("El nombre no puede estar vacio");
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacío");
         }
-        this.nombre = nombre;
+        this.nombre = nombre.trim();
     }
 
     public String getCorreo() {
@@ -51,9 +51,17 @@ public class Solicitante {
     }
 
     public void setCorreo(String correo) {
-        if (correo == null || correo.isEmpty()) {
-            throw new IllegalArgumentException("El correo no puede estar vacio");
+        if (correo == null || correo.isBlank()) {
+            throw new IllegalArgumentException("El correo no puede estar vacío");
         }
-        this.correo = correo;
+        if (!correo.contains("@")) {
+            throw new IllegalArgumentException("El correo debe contener un arroba");
+        }
+        this.correo = correo.trim();
+    }
+
+    @Override
+    public String toString() {
+        return codigo + " - " + nombre;
     }
 }
