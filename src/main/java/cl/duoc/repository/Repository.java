@@ -53,4 +53,16 @@ public class Repository {
     public List<Solicitante> listarSolicitantes() throws PersistenciaException {
         return solicitanteDao.listarTodos();
     }
+
+    public void registrarOrdenConNuevoSolicitante(OrdenJardineria orden) throws PersistenciaException {
+        if (ordenDao.existeCodigo(orden.getCodigo())) {
+            throw new PersistenciaException("Ya existe una solicitud con el código " + orden.getCodigo());
+        }
+        Solicitante solicitante = orden.getSolicitante();
+        if (solicitanteDao.existeCodigo(solicitante.getCodigo())) {
+            throw new PersistenciaException("Ya existe un solicitante con el código " + solicitante.getCodigo());
+        }
+        solicitanteDao.registrar(solicitante);
+        ordenDao.registrar(orden);
+    }
 }
