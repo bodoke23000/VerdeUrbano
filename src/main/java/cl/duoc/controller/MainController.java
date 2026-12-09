@@ -117,15 +117,11 @@ public class MainController {
             return;
         }
         try {
-            if ("Pendiente".equals(seleccionada.getEstado())) {
-                seleccionada.setEstado("En proceso");
-            } else if ("En proceso".equals(seleccionada.getEstado())) {
-                seleccionada.setEstado("Finalizada");
-            }
-            repository.actualizarOrden(seleccionada);
+            repository.avanzarEstado(seleccionada);
             cargarTabla();
             mostrarExito("Estado de " + seleccionada.getCodigo() + " actualizado correctamente.");
         } catch (IllegalArgumentException | PersistenciaException e) {
+            cargarTabla();
             mostrarError(e.getMessage());
         }
     }

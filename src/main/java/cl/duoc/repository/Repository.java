@@ -65,4 +65,16 @@ public class Repository {
         solicitanteDao.registrar(solicitante);
         ordenDao.registrar(orden);
     }
+
+    public void avanzarEstado(OrdenJardineria orden) throws PersistenciaException {
+        if ("Finalizada".equals(orden.getEstado())) {
+            throw new PersistenciaException("Las solicitudes finalizadas no se pueden avanzar de estado");
+        }
+        if ("Pendiente".equals(orden.getEstado())) {
+            orden.setEstado("En proceso");
+        } else {
+            orden.setEstado("Finalizada");
+        }
+        ordenDao.actualizar(orden);
+    }
 }

@@ -154,7 +154,6 @@ public class FormController {
 
     private void precargarFormulario(OrdenJardineria orden) {
         mostrar(chkNuevoSolicitante, false);
-        cbEstado.setDisable(false);
         txtCodigo.setText(orden.getCodigo());
         txtCodigo.setDisable(true);
         txtDescripcion.setText(orden.getDescripcion());
